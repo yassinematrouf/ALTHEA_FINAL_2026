@@ -1,0 +1,15 @@
+**/.idea
+**/.vscode
+**/target
+**/.git
+**/.gitignore
+**/*.iml
+**/node_modules
+**/front_altheas_systems-main
+auth-cart-service/.env
+auth-cart-service/.env.dev
+auth-cart-service/node_modules
+support-service/.env
+support-service/node_modules
+admin-service/src/main/resources/application-local.properties
+catalog-service/src/main/resources/application-local.properties

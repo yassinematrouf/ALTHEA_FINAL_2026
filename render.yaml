@@ -1,0 +1,76 @@
+services:
+  - type: web
+    name: althea-admin
+    runtime: docker
+    region: oregon
+    plan: free
+    branch: master
+    dockerfilePath: ./admin-service/Dockerfile
+    dockerContext: .
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+
+  - type: web
+    name: althea-catalog
+    runtime: docker
+    region: oregon
+    plan: free
+    branch: master
+    dockerfilePath: ./catalog-service/Dockerfile
+    dockerContext: .
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+
+  - type: web
+    name: althea-auth-cart
+    runtime: docker
+    region: oregon
+    plan: free
+    branch: master
+    dockerfilePath: ./auth-cart-service/Dockerfile
+    dockerContext: .
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: STRIPE_KEY
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM
+        sync: false
+
+  - type: web
+    name: althea-support
+    runtime: docker
+    region: oregon
+    plan: free
+    branch: master
+    dockerfilePath: ./support-service/Dockerfile
+    dockerContext: .
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
